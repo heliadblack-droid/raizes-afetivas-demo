@@ -24,6 +24,7 @@ a{text-decoration:none;color:inherit}
 header{position:relative;overflow:hidden;background:linear-gradient(160deg,#f3e4cb,#f7f0e4 55%,#eef1e6);border-bottom:1px solid var(--linha)}
 header:before{content:"";position:absolute;inset:auto -80px -120px auto;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,#e9b48f88,#e9b48f00 70%)}
 .hero{position:relative;padding:42px 0 34px;text-align:center}
+.hero-foto{width:min(560px,100%);height:250px;object-fit:cover;border-radius:26px;margin:22px auto 4px;display:block;box-shadow:0 16px 36px #7a4a2a2b;border:1px solid var(--linha)}
 .logo{width:92px;height:92px;border-radius:28px;margin:0 auto 16px;display:block;box-shadow:0 12px 30px #a8552f33;border:3px solid #fffaf1}
 .eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:12px;font-weight:800;color:var(--terra2)}
 h1{font-size:clamp(40px,8vw,68px);margin:8px 0}
@@ -40,7 +41,7 @@ section{padding:38px 0 6px}
 .sec-head p{color:var(--muted);margin:6px 0 0;max-width:560px}
 .estampas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
 .estampa{border-radius:22px;overflow:hidden;background:var(--papel);border:1px solid var(--linha);box-shadow:0 8px 22px #7a4a2a12}
-.pattern{height:112px}
+.pattern{height:170px;width:100%;object-fit:cover;display:block}
 .p-vichy{background:repeating-linear-gradient(0deg,#b7c4a655 0 18px,transparent 18px 36px),repeating-linear-gradient(90deg,#b7c4a655 0 18px,#fffaf1 18px 36px)}
 .p-listras{background:repeating-linear-gradient(90deg,#fffaf1 0 18px,#d9c7a5 18px 28px,#a8b598 28px 34px,#fffaf1 34px 52px)}
 .p-alfazema{background:radial-gradient(circle at 25% 30%,#9a8fc7 0 7px,transparent 8px),radial-gradient(circle at 70% 60%,#8b9a7d 0 6px,transparent 7px),radial-gradient(circle at 45% 82%,#b7a6d9 0 5px,transparent 6px),#f3efe4;background-size:72px 72px}
@@ -53,6 +54,7 @@ section{padding:38px 0 6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
 .card{background:var(--papel);border:1px solid var(--linha);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 26px #7a4a2a12}
 .art{height:150px;position:relative;display:grid;place-items:center;font-size:54px}
+.foto{width:100%;height:240px;object-fit:cover;display:block}
 .art:after{content:"";position:absolute;inset:14px;border:1.5px dashed #ffffffaa;border-radius:16px;pointer-events:none}
 .a-trilho{background:repeating-linear-gradient(90deg,#e8dbc4 0 26px,#f7f0e4 26px 52px,#d9c7a5 52px 58px)}
 .a-americano{background:radial-gradient(circle,#fffaf1 0 34%,#e8dbc4 35% 48%,#c96f4a33 49% 62%,transparent 63%),#eef1e6}
@@ -90,7 +92,7 @@ footer{text-align:center;color:var(--muted);padding:28px 18px 10px;line-height:1
 .fechar{width:100%;justify-content:center;background:transparent;color:var(--muted);margin-top:8px}
 .toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-80px);background:#3d2c22;color:#fff;padding:12px 20px;border-radius:999px;z-index:80;font-weight:800;transition:.3s;box-shadow:0 12px 30px #0003}
 .toast.show{transform:translate(-50%,0)}
-@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:11px}.art{height:105px;font-size:40px}.card-body{padding:13px}.card-body h4{font-size:16px}.desc{font-size:14px}.preco{font-size:19px}.acoes{grid-template-columns:1fr}.pedir,.add{padding:11px 8px}}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:11px}.art{height:105px;font-size:40px}.foto{height:175px}.pattern{height:140px}.card-body{padding:13px}.card-body h4{font-size:16px}.desc{font-size:14px}.preco{font-size:19px}.acoes{grid-template-columns:1fr}.pedir,.add{padding:11px 8px}}
 </style>
 </head>
 <body>
@@ -105,6 +107,7 @@ footer{text-align:center;color:var(--muted);padding:28px 18px 10px;line-height:1
       <a class="btn btn-wa" href="https://wa.me/5521920207781?text=Ol%C3%A1%2C%20Rosy!%20Vim%20pelo%20mini%20app%20da%20Ra%C3%ADzes%20Afetivas%20e%20quero%20saber%20mais." target="_blank" rel="noopener">💬 Pedir no WhatsApp</a>
       <a class="btn btn-ig" href="https://www.instagram.com/raizes.afetivas" target="_blank" rel="noopener">📷 @raizes.afetivas</a>
     </div>
+    <img class="hero-foto" src="fotos/foto-mesa.jpg" alt="Mesa posta Raízes Afetivas">
   </div>
 </header>
 
@@ -112,10 +115,10 @@ footer{text-align:center;color:var(--muted);padding:28px 18px 10px;line-height:1
   <section>
     <div class="sec-head"><div><h2>Escolha sua estampa</h2><p>Estampas para combinar com a sua mesa. Na hora de pedir, conte qual você escolheu.</p></div></div>
     <div class="estampas">
-      <div class="estampa"><div class="pattern p-vichy"></div><div>Vichy e listras</div></div>
-      <div class="estampa"><div class="pattern p-alfazema"></div><div>Alfazema provençal</div></div>
-      <div class="estampa"><div class="pattern p-floral"></div><div>Florais</div></div>
-      <div class="estampa"><div class="pattern p-provencal"></div><div>Coleção provençal</div></div>
+      <div class="estampa"><img class="pattern" src="fotos/vichy.jpg" alt="Estampa vichy e listras" loading="lazy"><div>Vichy e listras</div></div>
+      <div class="estampa"><img class="pattern" src="fotos/alfazema.jpg" alt="Estampa alfazema provençal" loading="lazy"><div>Alfazema provençal</div></div>
+      <div class="estampa"><img class="pattern" src="fotos/florais.jpg" alt="Estampas florais" loading="lazy"><div>Florais</div></div>
+      <div class="estampa"><img class="pattern" src="fotos/provencal.jpg" alt="Estampa coleção provençal" loading="lazy"><div>Coleção provençal</div></div>
     </div>
   </section>
 
@@ -158,20 +161,20 @@ footer{text-align:center;color:var(--muted);padding:28px 18px 10px;line-height:1
 <script>
 var WHATS = "5521920207781";
 var PRODUTOS = [
- {cat:"Trilhos e toalhas", nome:"Trilhos de mesa neutros", desc:"Tecido tricoline 100% algodão, em tons neutros que combinam com tudo.", preco:98.90, art:"a-trilho", emoji:"🌿"},
- {cat:"Trilhos e toalhas", nome:"Trilho de mesa algodão", desc:"Trilho de mesa em algodão, feito artesanalmente.", preco:98.90, art:"a-trilho", emoji:"🪡"},
- {cat:"Trilhos e toalhas", nome:"Toalha de mesa 100% algodão e canto mitrado", desc:"Para 4 lugares, com acabamento em canto mitrado.", preco:299.00, art:"a-trilho", emoji:"🍽️"},
- {cat:"Lugares americanos", nome:"Lugar americano dupla face", desc:"Dois lados para variar a mesa sem trocar o conjunto.", preco:44.00, art:"a-americano", emoji:"🍃"},
- {cat:"Lugares americanos", nome:"Coleção Clássica neutra", desc:"Lugar americano dupla face em tons neutros clássicos.", preco:null, art:"a-americano", emoji:"🤍"},
- {cat:"Coleção Algodova", nome:"Americano redondo Algodova", desc:"Valor de cada unidade. Peça artesanal da coleção Algodova.", preco:79.99, art:"a-algodova", emoji:"🧶"},
- {cat:"Coleção Algodova", nome:"Americano algodova", desc:"Americano artesanal da coleção Algodova.", preco:null, art:"a-algodova", emoji:"🌾"},
- {cat:"Coleção Algodova", nome:"Porta copo / porta vela", desc:"Peça produzida em cordão, para copo ou vela.", preco:24.99, art:"a-algodova", emoji:"🕯️"},
- {cat:"Coleção Algodova", nome:"Kit 2 cestos P e M", desc:"Cestos decorativos ou organizadores.", preco:134.99, de:166.90, art:"a-algodova", emoji:"🧺"},
- {cat:"Coleção Algodova", nome:"Trio de cestos multiuso", desc:"3 cestos multiuso produzidos artesanalmente.", preco:181.70, art:"a-algodova", emoji:"🧺"},
- {cat:"Detalhes da mesa", nome:"Porta guardanapo nó náutico", desc:"Porta guardanapo neutro que combina com várias estampas.", preco:16.99, de:19.99, art:"a-detalhe", emoji:"⚓"},
- {cat:"Detalhes da mesa", nome:"Descanso de panela e travessa", desc:"Perfeito para apoiar travessas e panelas na mesa.", preco:24.99, de:34.99, art:"a-detalhe", emoji:"🍲"},
- {cat:"Detalhes da mesa", nome:"Capa para MDF dupla face", desc:"Capa para base de MDF, dupla face.", preco:42.90, art:"a-detalhe", emoji:"🌸"},
- {cat:"Detalhes da mesa", nome:"Pano de copa / prato", desc:"Pano de copa artesanal para a cozinha e para a mesa.", preco:32.99, art:"a-detalhe", emoji:"🍋"}
+ {cat:"Trilhos e toalhas", nome:"Trilhos de mesa neutros", foto:"fotos/trilhos-neutros.jpg", desc:"Tecido tricoline 100% algodão, em tons neutros que combinam com tudo.", preco:98.90, art:"a-trilho", emoji:"🌿"},
+ {cat:"Trilhos e toalhas", nome:"Trilho de mesa algodão", foto:"fotos/trilho-algodao.jpg", desc:"Trilho de mesa em algodão, feito artesanalmente.", preco:98.90, art:"a-trilho", emoji:"🪡"},
+ {cat:"Trilhos e toalhas", nome:"Toalha de mesa 100% algodão e canto mitrado", foto:"fotos/toalha.jpg", desc:"Para 4 lugares, com acabamento em canto mitrado.", preco:299.00, art:"a-trilho", emoji:"🍽️"},
+ {cat:"Lugares americanos", nome:"Lugar americano dupla face", foto:"fotos/lugar-dupla.jpg", desc:"Dois lados para variar a mesa sem trocar o conjunto.", preco:44.00, art:"a-americano", emoji:"🍃"},
+ {cat:"Lugares americanos", nome:"Coleção Clássica neutra", foto:"fotos/colecao-classica.jpg", desc:"Lugar americano dupla face em tons neutros clássicos.", preco:null, art:"a-americano", emoji:"🤍"},
+ {cat:"Coleção Algodova", nome:"Americano redondo Algodova", foto:"fotos/americano-redondo.jpg", desc:"Valor de cada unidade. Peça artesanal da coleção Algodova.", preco:79.99, art:"a-algodova", emoji:"🧶"},
+ {cat:"Coleção Algodova", nome:"Americano algodova", foto:"fotos/americano-algodova.jpg", desc:"Americano artesanal da coleção Algodova.", preco:null, art:"a-algodova", emoji:"🌾"},
+ {cat:"Coleção Algodova", nome:"Porta copo / porta vela", foto:"fotos/porta-copo.jpg", desc:"Peça produzida em cordão, para copo ou vela.", preco:24.99, art:"a-algodova", emoji:"🕯️"},
+ {cat:"Coleção Algodova", nome:"Kit 2 cestos P e M", foto:"fotos/kit-cestos.jpg", desc:"Cestos decorativos ou organizadores.", preco:134.99, de:166.90, art:"a-algodova", emoji:"🧺"},
+ {cat:"Coleção Algodova", nome:"Trio de cestos multiuso", foto:"fotos/trio-cestos.jpg", desc:"3 cestos multiuso produzidos artesanalmente.", preco:181.70, art:"a-algodova", emoji:"🧺"},
+ {cat:"Detalhes da mesa", nome:"Porta guardanapo nó náutico", foto:"fotos/porta-guardanapo.jpg", desc:"Porta guardanapo neutro que combina com várias estampas.", preco:16.99, de:19.99, art:"a-detalhe", emoji:"⚓"},
+ {cat:"Detalhes da mesa", nome:"Descanso de panela e travessa", foto:"fotos/descanso.jpg", desc:"Perfeito para apoiar travessas e panelas na mesa.", preco:24.99, de:34.99, art:"a-detalhe", emoji:"🍲"},
+ {cat:"Detalhes da mesa", nome:"Capa para MDF dupla face", foto:"fotos/capa-mdf.jpg", desc:"Capa para base de MDF, dupla face.", preco:42.90, art:"a-detalhe", emoji:"🌸"},
+ {cat:"Detalhes da mesa", nome:"Pano de copa / prato", foto:"fotos/pano-copa.jpg", desc:"Pano de copa artesanal para a cozinha e para a mesa.", preco:32.99, art:"a-detalhe", emoji:"🍋"}
 ];
 var carrinho = {};
 function moeda(v){ return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
@@ -187,7 +190,7 @@ function renderCatalogo(){
         ? '<div class="preco consultar">Preço a consultar</div>'
         : '<div class="preco">'+moeda(p.preco)+(p.de?' <s>'+moeda(p.de)+'</s>':'')+'</div>';
       var msg = "Olá, Rosy! Vim pelo mini app da Raízes Afetivas e tenho interesse em: " + p.nome + (p.preco!==null ? " ("+moeda(p.preco)+")" : "") + ". Pode me passar mais detalhes?";
-      html += '<article class="card"><div class="art '+p.art+'">'+p.emoji+'</div><div class="card-body">'
+      html += '<article class="card">'+(p.foto?'<img class="foto" src="'+p.foto+'" alt="'+p.nome+'" loading="lazy">':'<div class="art '+p.art+'">'+p.emoji+'</div>')+'<div class="card-body">'
         + '<h4>'+p.nome+'</h4><p class="desc">'+p.desc+'</p>'+preco
         + '<div class="acoes"><a class="btn pedir" target="_blank" rel="noopener" href="'+linkWhats(msg)+'">Pedir no WhatsApp</a>'
         + '<button class="btn add" onclick="adicionar('+p.id+')">+ Carrinho</button></div>'

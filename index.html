@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raízes Afetivas — Mesa posta artesanal</title>
+<meta name="description" content="Mesa posta artesanal feita com carinho. Trilhos, toalhas, lugares americanos e detalhes para a sua mesa.">
+<meta name="theme-color" content="#c96f4a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Raízes Afetivas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--creme:#f7f0e4;--papel:#fffaf1;--bege:#e8dbc4;--terra:#c96f4a;--terra2:#a8552f;--salvia:#8b9a7d;--salvia2:#eef1e6;--texto:#3d2c22;--muted:#7a675a;--linha:#e5d5bd;--wa:#25a35a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--texto);font-family:"Nunito Sans",system-ui,sans-serif;padding-bottom:110px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+header{position:relative;overflow:hidden;background:linear-gradient(160deg,#f3e4cb,#f7f0e4 55%,#eef1e6);border-bottom:1px solid var(--linha)}
+header:before{content:"";position:absolute;inset:auto -80px -120px auto;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,#e9b48f88,#e9b48f00 70%)}
+.hero{position:relative;padding:42px 0 34px;text-align:center}
+.logo{width:92px;height:92px;border-radius:28px;margin:0 auto 16px;display:block;box-shadow:0 12px 30px #a8552f33;border:3px solid #fffaf1}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:12px;font-weight:800;color:var(--terra2)}
+h1{font-size:clamp(40px,8vw,68px);margin:8px 0}
+.sub{font-size:clamp(17px,3vw,21px);color:var(--muted);max-width:620px;margin:0 auto}
+.por{margin-top:10px;font-weight:700;color:var(--salvia)}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:9px;border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:999px;padding:14px 22px;transition:.2s}
+.btn:active{transform:scale(.97)}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 10px 24px #25a35a44}
+.btn-ig{background:#fffaf1;color:var(--terra2);border:1.5px solid var(--bege)}
+section{padding:38px 0 6px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.sec-head h2{font-size:clamp(28px,5vw,40px)}
+.sec-head p{color:var(--muted);margin:6px 0 0;max-width:560px}
+.estampas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.estampa{border-radius:22px;overflow:hidden;background:var(--papel);border:1px solid var(--linha);box-shadow:0 8px 22px #7a4a2a12}
+.pattern{height:112px}
+.p-vichy{background:repeating-linear-gradient(0deg,#b7c4a655 0 18px,transparent 18px 36px),repeating-linear-gradient(90deg,#b7c4a655 0 18px,#fffaf1 18px 36px)}
+.p-listras{background:repeating-linear-gradient(90deg,#fffaf1 0 18px,#d9c7a5 18px 28px,#a8b598 28px 34px,#fffaf1 34px 52px)}
+.p-alfazema{background:radial-gradient(circle at 25% 30%,#9a8fc7 0 7px,transparent 8px),radial-gradient(circle at 70% 60%,#8b9a7d 0 6px,transparent 7px),radial-gradient(circle at 45% 82%,#b7a6d9 0 5px,transparent 6px),#f3efe4;background-size:72px 72px}
+.p-floral{background:radial-gradient(circle at 30% 35%,#e8a7b8 0 9px,#f6d3dc 10px 15px,transparent 16px),radial-gradient(circle at 72% 70%,#d98ca6 0 7px,#f6d3dc 8px 12px,transparent 13px),repeating-linear-gradient(45deg,#fdf3f5 0 14px,#fbe9ee 14px 28px);background-size:84px 84px,84px 84px,auto}
+.p-provencal{background:radial-gradient(circle,#fff 0 16px,#5b7fa6 17px 19px,transparent 20px),radial-gradient(circle at 50% 50%,#dbe7f2 0 7px,transparent 8px),#eef3f8;background-size:64px 64px}
+.estampa div:last-child{padding:14px 16px;font-weight:800}
+.cat{margin-top:30px}
+.cat h3{font-size:26px;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.cat h3:after{content:"";height:1px;background:var(--linha);flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:var(--papel);border:1px solid var(--linha);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 26px #7a4a2a12}
+.art{height:150px;position:relative;display:grid;place-items:center;font-size:54px}
+.art:after{content:"";position:absolute;inset:14px;border:1.5px dashed #ffffffaa;border-radius:16px;pointer-events:none}
+.a-trilho{background:repeating-linear-gradient(90deg,#e8dbc4 0 26px,#f7f0e4 26px 52px,#d9c7a5 52px 58px)}
+.a-americano{background:radial-gradient(circle,#fffaf1 0 34%,#e8dbc4 35% 48%,#c96f4a33 49% 62%,transparent 63%),#eef1e6}
+.a-algodova{background:repeating-radial-gradient(circle at 50% 55%,#f1e6d2 0 10px,#e2d0ae 11px 13px,#f7f0e4 14px 24px)}
+.a-detalhe{background:radial-gradient(circle at 30% 30%,#f3d9c8,transparent 55%),radial-gradient(circle at 75% 75%,#dfe6d2,transparent 55%),#fbf3e6}
+.card-body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-body h4{margin:0;font-size:19px;line-height:1.2}
+.desc{color:var(--muted);margin:0;line-height:1.45;flex:1}
+.preco{font-size:23px;font-weight:800;color:var(--terra2)}
+.preco s{font-size:15px;color:var(--muted);font-weight:600;margin-left:6px}
+.consultar{font-size:18px}
+.acoes{display:grid;grid-template-columns:1fr auto;gap:9px;margin-top:6px}
+.pedir{background:var(--terra);color:#fff;padding:12px 14px;justify-content:center;font-size:15px}
+.add{background:var(--salvia2);color:#52614a;border:1.5px solid #cbd5bd;padding:12px 15px;font-size:15px}
+.install{background:#3d2c22;color:#f7f0e4;border-radius:28px;padding:28px;margin:42px 0}
+.install h2{color:#fff}.install p{color:#e8dbc4;line-height:1.6}
+.install .btn{background:var(--terra);color:#fff}
+footer{text-align:center;color:var(--muted);padding:28px 18px 10px;line-height:1.7}
+.demo{display:inline-block;border:1.5px dashed var(--terra);color:var(--terra2);border-radius:999px;padding:5px 14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin-bottom:10px}
+/* carrinho */
+.cartbar{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;max-width:720px;margin:auto;background:#3d2c22;color:#fff;border-radius:22px;padding:14px 16px;display:none;align-items:center;gap:14px;box-shadow:0 18px 42px #3d2c2255}
+.cartbar.show{display:flex}
+.cartbar b{font-size:18px}.cartbar small{display:block;color:#e8dbc4}
+.cartbar button{margin-left:auto;background:var(--wa);color:#fff}
+.modal{position:fixed;inset:0;background:#3d2c2288;z-index:60;display:none;align-items:end;justify-content:center}
+.modal.open{display:flex}
+.sheet{background:var(--papel);width:min(640px,100%);max-height:88vh;overflow:auto;border-radius:28px 28px 0 0;padding:24px}
+.sheet h2{font-size:30px;margin-bottom:14px}
+.item{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--linha)}
+.item div{flex:1}.item small{color:var(--muted);display:block}
+.qty{display:flex;align-items:center;gap:9px}
+.qty button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--bege);background:#fff;font-size:19px;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-size:21px;font-weight:800;padding:18px 0}
+.enviar{width:100%;justify-content:center;background:var(--wa);color:#fff;font-size:17px;padding:16px}
+.fechar{width:100%;justify-content:center;background:transparent;color:var(--muted);margin-top:8px}
+.toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-80px);background:#3d2c22;color:#fff;padding:12px 20px;border-radius:999px;z-index:80;font-weight:800;transition:.3s;box-shadow:0 12px 30px #0003}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:11px}.art{height:105px;font-size:40px}.card-body{padding:13px}.card-body h4{font-size:16px}.desc{font-size:14px}.preco{font-size:19px}.acoes{grid-template-columns:1fr}.pedir,.add{padding:11px 8px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <img class="logo" src="icon-512.png" alt="Raízes Afetivas">
+    <div class="eyebrow">Mesa posta artesanal</div>
+    <h1>Raízes Afetivas</h1>
+    <p class="sub">Mesa posta artesanal feita com carinho — peças em algodão para transformar a refeição em encontro.</p>
+    <p class="por">por Rosy</p>
+    <div class="ctas">
+      <a class="btn btn-wa" href="https://wa.me/5521920207781?text=Ol%C3%A1%2C%20Rosy!%20Vim%20pelo%20mini%20app%20da%20Ra%C3%ADzes%20Afetivas%20e%20quero%20saber%20mais." target="_blank" rel="noopener">💬 Pedir no WhatsApp</a>
+      <a class="btn btn-ig" href="https://www.instagram.com/raizes.afetivas" target="_blank" rel="noopener">📷 @raizes.afetivas</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <div class="sec-head"><div><h2>Escolha sua estampa</h2><p>Estampas para combinar com a sua mesa. Na hora de pedir, conte qual você escolheu.</p></div></div>
+    <div class="estampas">
+      <div class="estampa"><div class="pattern p-vichy"></div><div>Vichy e listras</div></div>
+      <div class="estampa"><div class="pattern p-alfazema"></div><div>Alfazema provençal</div></div>
+      <div class="estampa"><div class="pattern p-floral"></div><div>Florais</div></div>
+      <div class="estampa"><div class="pattern p-provencal"></div><div>Coleção provençal</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><h2>Catálogo</h2><p>Toque em <b>+ Carrinho</b> para montar seu pedido ou peça direto pelo WhatsApp.</p></div></div>
+    <div id="catalogo"></div>
+  </section>
+
+  <div class="install">
+    <h2>Tenha a Raízes Afetivas na tela inicial</h2>
+    <p>Este mini app pode ficar no seu celular como um aplicativo, sem baixar da loja. Veja o passo a passo para Android e iPhone.</p>
+    <a class="btn" href="instalar.html">📱 Como instalar</a>
+  </div>
+</main>
+
+<footer>
+  <span class="demo">Demonstração</span><br>
+  Raízes Afetivas · por Rosy<br>
+  <a href="https://wa.me/5521920207781" target="_blank" rel="noopener">WhatsApp +55 21 92020-7781</a> ·
+  <a href="https://www.instagram.com/raizes.afetivas" target="_blank" rel="noopener">@raizes.afetivas</a>
+</footer>
+
+<div class="cartbar" id="cartbar">
+  <div><b id="cartResumo">0 itens</b><small id="cartTotal">R$ 0,00</small></div>
+  <button class="btn" id="abrirCarrinho">Ver pedido</button>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-label="Seu pedido">
+  <div class="sheet">
+    <h2>Seu pedido</h2>
+    <div id="itens"></div>
+    <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+    <p style="color:var(--muted);margin-top:0">Itens sem preço serão confirmados no WhatsApp.</p>
+    <button class="btn enviar" id="enviarPedido">💬 Enviar pedido pelo WhatsApp</button>
+    <button class="btn fechar" id="fecharCarrinho">Continuar vendo o catálogo</button>
+  </div>
+</div>
+<div class="toast" id="toast">Adicionado ao pedido ✓</div>
+
+<script>
+var WHATS = "5521920207781";
+var PRODUTOS = [
+ {cat:"Trilhos e toalhas", nome:"Trilhos de mesa neutros", desc:"Tecido tricoline 100% algodão, em tons neutros que combinam com tudo.", preco:98.90, art:"a-trilho", emoji:"🌿"},
+ {cat:"Trilhos e toalhas", nome:"Trilho de mesa algodão", desc:"Trilho de mesa em algodão, feito artesanalmente.", preco:98.90, art:"a-trilho", emoji:"🪡"},
+ {cat:"Trilhos e toalhas", nome:"Toalha de mesa 100% algodão e canto mitrado", desc:"Para 4 lugares, com acabamento em canto mitrado.", preco:299.00, art:"a-trilho", emoji:"🍽️"},
+ {cat:"Lugares americanos", nome:"Lugar americano dupla face", desc:"Dois lados para variar a mesa sem trocar o conjunto.", preco:44.00, art:"a-americano", emoji:"🍃"},
+ {cat:"Lugares americanos", nome:"Coleção Clássica neutra", desc:"Lugar americano dupla face em tons neutros clássicos.", preco:null, art:"a-americano", emoji:"🤍"},
+ {cat:"Coleção Algodova", nome:"Americano redondo Algodova", desc:"Valor de cada unidade. Peça artesanal da coleção Algodova.", preco:79.99, art:"a-algodova", emoji:"🧶"},
+ {cat:"Coleção Algodova", nome:"Americano algodova", desc:"Americano artesanal da coleção Algodova.", preco:null, art:"a-algodova", emoji:"🌾"},
+ {cat:"Coleção Algodova", nome:"Porta copo / porta vela", desc:"Peça produzida em cordão, para copo ou vela.", preco:24.99, art:"a-algodova", emoji:"🕯️"},
+ {cat:"Coleção Algodova", nome:"Kit 2 cestos P e M", desc:"Cestos decorativos ou organizadores.", preco:134.99, de:166.90, art:"a-algodova", emoji:"🧺"},
+ {cat:"Coleção Algodova", nome:"Trio de cestos multiuso", desc:"3 cestos multiuso produzidos artesanalmente.", preco:181.70, art:"a-algodova", emoji:"🧺"},
+ {cat:"Detalhes da mesa", nome:"Porta guardanapo nó náutico", desc:"Porta guardanapo neutro que combina com várias estampas.", preco:16.99, de:19.99, art:"a-detalhe", emoji:"⚓"},
+ {cat:"Detalhes da mesa", nome:"Descanso de panela e travessa", desc:"Perfeito para apoiar travessas e panelas na mesa.", preco:24.99, de:34.99, art:"a-detalhe", emoji:"🍲"},
+ {cat:"Detalhes da mesa", nome:"Capa para MDF dupla face", desc:"Capa para base de MDF, dupla face.", preco:42.90, art:"a-detalhe", emoji:"🌸"},
+ {cat:"Detalhes da mesa", nome:"Pano de copa / prato", desc:"Pano de copa artesanal para a cozinha e para a mesa.", preco:32.99, art:"a-detalhe", emoji:"🍋"}
+];
+var carrinho = {};
+function moeda(v){ return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
+function linkWhats(texto){ return "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(texto); }
+function renderCatalogo(){
+  var cats = [];
+  PRODUTOS.forEach(function(p,i){ p.id=i; if(cats.indexOf(p.cat)<0) cats.push(p.cat); });
+  var html = "";
+  cats.forEach(function(cat){
+    html += '<div class="cat"><h3>'+cat+'</h3><div class="grid">';
+    PRODUTOS.filter(function(p){return p.cat===cat;}).forEach(function(p){
+      var preco = p.preco===null
+        ? '<div class="preco consultar">Preço a consultar</div>'
+        : '<div class="preco">'+moeda(p.preco)+(p.de?' <s>'+moeda(p.de)+'</s>':'')+'</div>';
+      var msg = "Olá, Rosy! Vim pelo mini app da Raízes Afetivas e tenho interesse em: " + p.nome + (p.preco!==null ? " ("+moeda(p.preco)+")" : "") + ". Pode me passar mais detalhes?";
+      html += '<article class="card"><div class="art '+p.art+'">'+p.emoji+'</div><div class="card-body">'
+        + '<h4>'+p.nome+'</h4><p class="desc">'+p.desc+'</p>'+preco
+        + '<div class="acoes"><a class="btn pedir" target="_blank" rel="noopener" href="'+linkWhats(msg)+'">Pedir no WhatsApp</a>'
+        + '<button class="btn add" onclick="adicionar('+p.id+')">+ Carrinho</button></div>'
+        + '</div></article>';
+    });
+    html += '</div></div>';
+  });
+  document.getElementById("catalogo").innerHTML = html;
+}
+function adicionar(id){
+  carrinho[id] = (carrinho[id]||0) + 1;
+  atualizarCarrinho();
+  var t = document.getElementById("toast");
+  t.textContent = PRODUTOS[id].nome + " adicionado ✓";
+  t.classList.add("show");
+  setTimeout(function(){ t.classList.remove("show"); }, 1800);
+}
+function mudarQtd(id, delta){
+  carrinho[id] = (carrinho[id]||0) + delta;
+  if(carrinho[id] <= 0) delete carrinho[id];
+  atualizarCarrinho();
+  if(Object.keys(carrinho).length===0) fecharModal();
+}
+function totais(){
+  var qtd=0, total=0, consultar=false;
+  Object.keys(carrinho).forEach(function(id){
+    var p=PRODUTOS[id]; qtd+=carrinho[id];
+    if(p.preco===null) consultar=true; else total+=p.preco*carrinho[id];
+  });
+  return {qtd:qtd,total:total,consultar:consultar};
+}
+function atualizarCarrinho(){
+  var t=totais();
+  var bar=document.getElementById("cartbar");
+  bar.classList.toggle("show", t.qtd>0);
+  document.getElementById("cartResumo").textContent = t.qtd + (t.qtd===1?" item":" itens") + " no pedido";
+  document.getElementById("cartTotal").textContent = moeda(t.total) + (t.consultar?" + itens a consultar":"");
+  var html="";
+  Object.keys(carrinho).forEach(function(id){
+    var p=PRODUTOS[id];
+    html += '<div class="item"><div><b>'+p.nome+'</b><small>'
+      + (p.preco===null?"Preço a consultar":moeda(p.preco)+" cada")+'</small></div>'
+      + '<div class="qty"><button onclick="mudarQtd('+id+',-1)" aria-label="Diminuir">−</button><b>'+carrinho[id]+'</b>'
+      + '<button onclick="mudarQtd('+id+',1)" aria-label="Aumentar">+</button></div></div>';
+  });
+  document.getElementById("itens").innerHTML = html || "<p>Seu pedido está vazio.</p>";
+  document.getElementById("total").textContent = moeda(t.total) + (t.consultar?" + consultar":"");
+}
+function fecharModal(){ document.getElementById("modal").classList.remove("open"); }
+document.getElementById("abrirCarrinho").onclick=function(){ atualizarCarrinho(); document.getElementById("modal").classList.add("open"); };
+document.getElementById("fecharCarrinho").onclick=fecharModal;
+document.getElementById("modal").addEventListener("click",function(e){ if(e.target===this) fecharModal(); });
+document.getElementById("enviarPedido").onclick=function(){
+  var t=totais(); if(t.qtd===0) return;
+  var linhas=["Olá, Rosy! Vim pelo mini app da Raízes Afetivas e quero fazer este pedido:",""];
+  Object.keys(carrinho).forEach(function(id){
+    var p=PRODUTOS[id];
+    linhas.push("• "+carrinho[id]+"x "+p.nome+" — "+(p.preco===null?"preço a consultar":moeda(p.preco*carrinho[id])));
+  });
+  linhas.push("", "Total: "+moeda(t.total)+(t.consultar?" + itens a consultar":""), "", "Pode me confirmar disponibilidade, estampas e entrega?");
+  window.open(linkWhats(linhas.join("\n")), "_blank");
+};
+renderCatalogo();
+atualizarCarrinho();
+</script>
+</body>
+</html>

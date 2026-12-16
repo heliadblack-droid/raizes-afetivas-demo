@@ -92,10 +92,15 @@ footer{text-align:center;color:var(--muted);padding:28px 18px 10px;line-height:1
 .fechar{width:100%;justify-content:center;background:transparent;color:var(--muted);margin-top:8px}
 .toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-80px);background:#3d2c22;color:#fff;padding:12px 20px;border-radius:999px;z-index:80;font-weight:800;transition:.3s;box-shadow:0 12px 30px #0003}
 .toast.show{transform:translate(-50%,0)}
-@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:11px}.art{height:105px;font-size:40px}.foto{height:175px}.pattern{height:140px}.card-body{padding:13px}.card-body h4{font-size:16px}.desc{font-size:14px}.preco{font-size:19px}.acoes{grid-template-columns:1fr}.pedir,.add{padding:11px 8px}}
+/* marca d'água de demonstração: grande, diagonal, discreta, atrás do conteúdo */
+.marca-dagua{position:fixed;inset:-40%;z-index:0;pointer-events:none;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:9vh 6vw;transform:rotate(-24deg);overflow:hidden;user-select:none}
+.marca-dagua span{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(56px,13vw,120px);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:#7a2e35;opacity:.07}
+header,main,footer{position:relative;z-index:1}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:11px}.art{height:105px;font-size:40px}.foto{height:175px}.pattern{height:140px}.card-body{padding:13px}.card-body h4{font-size:16px}.desc{font-size:14px}.preco{font-size:19px}.acoes{grid-template-columns:1fr}.pedir,.add{padding:11px 8px}.marca-dagua span{font-size:clamp(48px,16vw,72px)}}
 </style>
 </head>
 <body>
+<div class="marca-dagua" aria-hidden="true"><span>Demonstração</span><span>Demonstração</span><span>Demonstração</span><span>Demonstração</span><span>Demonstração</span><span>Demonstração</span></div>
 <header>
   <div class="wrap hero">
     <img class="logo" src="icon-512.png" alt="Raízes Afetivas">

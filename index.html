@@ -88,6 +88,17 @@ footer{text-align:center;color:var(--muted);padding:28px 18px 10px;line-height:1
 .qty{display:flex;align-items:center;gap:9px}
 .qty button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--bege);background:#fff;font-size:19px;cursor:pointer}
 .total{display:flex;justify-content:space-between;font-size:21px;font-weight:800;padding:18px 0}
+.frete{background:var(--salvia2);border:1.5px solid #cbd5bd;border-radius:20px;padding:16px;margin-top:16px}
+.frete h3{font-size:20px;margin-bottom:6px}.frete p{color:var(--muted);margin:0 0 12px;line-height:1.45}
+.frete-linha{display:grid;grid-template-columns:1fr auto;gap:9px}
+.frete input{font:inherit;font-weight:700;padding:13px 15px;border:1.5px solid var(--bege);border-radius:999px;background:#fff;width:100%}
+.frete button{background:var(--terra);color:#fff;padding:13px 18px}
+.frete-resultado{display:none;margin-top:12px;background:#fffaf1;border:1px dashed var(--terra);border-radius:14px;padding:12px 14px;line-height:1.5}
+.frete-resultado.show{display:block}
+.resumo{border-top:1px solid var(--linha);margin-top:16px;padding-top:6px}
+.resumo div{display:flex;justify-content:space-between;padding:7px 0;color:var(--muted);font-weight:700}
+.resumo .total{color:var(--texto);border-top:1px dashed var(--linha);margin-top:6px}
+.exemplo{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--terra2)}
 .enviar{width:100%;justify-content:center;background:var(--wa);color:#fff;font-size:17px;padding:16px}
 .fechar{width:100%;justify-content:center;background:transparent;color:var(--muted);margin-top:8px}
 .toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-80px);background:#3d2c22;color:#fff;padding:12px 20px;border-radius:999px;z-index:80;font-weight:800;transition:.3s;box-shadow:0 12px 30px #0003}
@@ -155,8 +166,22 @@ header,main,footer{position:relative;z-index:1}
   <div class="sheet">
     <h2>Seu pedido</h2>
     <div id="itens"></div>
-    <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
-    <p style="color:var(--muted);margin-top:0">Itens sem preço serão confirmados no WhatsApp.</p>
+    <div class="frete">
+      <span class="exemplo">Protótipo · valores de exemplo</span>
+      <h3>Calcular frete</h3>
+      <p>Digite o CEP para estimar a entrega. Os valores finais são definidos pela Rosy.</p>
+      <div class="frete-linha">
+        <input id="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="Seu CEP · 00000-000" aria-label="CEP para calcular o frete">
+        <button class="btn" id="calcularFrete" type="button">Calcular</button>
+      </div>
+      <div class="frete-resultado" id="freteResultado" role="status"></div>
+    </div>
+    <div class="resumo">
+      <div><span>Subtotal</span><span id="subtotal">R$ 0,00</span></div>
+      <div><span>Frete estimado</span><span id="freteValor">a calcular</span></div>
+      <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+    </div>
+    <p style="color:var(--muted);margin-top:0">Itens sem preço e o frete final serão confirmados no WhatsApp.</p>
     <button class="btn enviar" id="enviarPedido">💬 Enviar pedido pelo WhatsApp</button>
     <button class="btn fechar" id="fecharCarrinho">Continuar vendo o catálogo</button>
   </div>
@@ -165,6 +190,21 @@ header,main,footer{position:relative;z-index:1}
 
 <script>
 var WHATS = "5521920207781";
+/* TABELA DE EXEMPLO — a Rosy define os valores reais por região.
+   A chave é o primeiro dígito do CEP. */
+var FRETE_EXEMPLO = {
+  "0":{regiao:"São Paulo capital e Grande SP", valor:24.90, prazo:"3 a 6 dias úteis"},
+  "1":{regiao:"Interior de São Paulo", valor:27.90, prazo:"3 a 7 dias úteis"},
+  "2":{regiao:"Rio de Janeiro e Espírito Santo", valor:19.90, prazo:"2 a 5 dias úteis"},
+  "3":{regiao:"Minas Gerais", valor:24.90, prazo:"3 a 6 dias úteis"},
+  "4":{regiao:"Bahia e Sergipe", valor:34.90, prazo:"5 a 9 dias úteis"},
+  "5":{regiao:"Pernambuco, Alagoas, Paraíba e Rio Grande do Norte", valor:39.90, prazo:"6 a 10 dias úteis"},
+  "6":{regiao:"Ceará, Piauí, Maranhão e Norte", valor:44.90, prazo:"7 a 12 dias úteis"},
+  "7":{regiao:"Centro-Oeste e Rondônia", valor:39.90, prazo:"6 a 10 dias úteis"},
+  "8":{regiao:"Paraná e Santa Catarina", valor:29.90, prazo:"4 a 7 dias úteis"},
+  "9":{regiao:"Rio Grande do Sul", valor:34.90, prazo:"5 a 8 dias úteis"}
+};
+var freteAtual = null; /* {cep, regiao, valor, prazo} */
 var PRODUTOS = [
  {cat:"Trilhos e toalhas", nome:"Trilhos de mesa neutros", foto:"fotos/trilhos-neutros.jpg", desc:"Tecido tricoline 100% algodão, em tons neutros que combinam com tudo.", preco:98.90, art:"a-trilho", emoji:"🌿"},
  {cat:"Trilhos e toalhas", nome:"Trilho de mesa algodão", foto:"fotos/trilho-algodao.jpg", desc:"Trilho de mesa em algodão, feito artesanalmente.", preco:98.90, art:"a-trilho", emoji:"🪡"},
@@ -242,8 +282,32 @@ function atualizarCarrinho(){
       + '<button onclick="mudarQtd('+id+',1)" aria-label="Aumentar">+</button></div></div>';
   });
   document.getElementById("itens").innerHTML = html || "<p>Seu pedido está vazio.</p>";
-  document.getElementById("total").textContent = moeda(t.total) + (t.consultar?" + consultar":"");
+  document.getElementById("subtotal").textContent = moeda(t.total) + (t.consultar?" + consultar":"");
+  document.getElementById("freteValor").textContent = freteAtual ? moeda(freteAtual.valor) : "a calcular";
+  document.getElementById("total").textContent = moeda(t.total + (freteAtual?freteAtual.valor:0)) + (t.consultar?" + consultar":"");
 }
+function mascaraCep(v){
+  var d=v.replace(/\D/g,"").slice(0,8);
+  return d.length>5 ? d.slice(0,5)+"-"+d.slice(5) : d;
+}
+function calcularFrete(){
+  var campo=document.getElementById("cep");
+  var digitos=campo.value.replace(/\D/g,"");
+  var caixa=document.getElementById("freteResultado");
+  caixa.classList.add("show");
+  if(digitos.length!==8){
+    freteAtual=null;
+    caixa.innerHTML="⚠️ Digite um CEP completo, com 8 números, para calcular o frete.";
+    atualizarCarrinho(); return;
+  }
+  var faixa=FRETE_EXEMPLO[digitos.charAt(0)];
+  freteAtual={cep:mascaraCep(digitos), regiao:faixa.regiao, valor:faixa.valor, prazo:faixa.prazo};
+  caixa.innerHTML="🚚 <b>"+faixa.regiao+"</b><br>Frete estimado: <b>"+moeda(faixa.valor)+"</b> · prazo estimado: "+faixa.prazo+".<br><small>Valor de exemplo do protótipo — a Rosy confirma o frete final no WhatsApp.</small>";
+  atualizarCarrinho();
+}
+document.getElementById("cep").addEventListener("input",function(){ this.value=mascaraCep(this.value); });
+document.getElementById("cep").addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); calcularFrete(); } });
+document.getElementById("calcularFrete").onclick=calcularFrete;
 function fecharModal(){ document.getElementById("modal").classList.remove("open"); }
 document.getElementById("abrirCarrinho").onclick=function(){ atualizarCarrinho(); document.getElementById("modal").classList.add("open"); };
 document.getElementById("fecharCarrinho").onclick=fecharModal;
@@ -255,7 +319,15 @@ document.getElementById("enviarPedido").onclick=function(){
     var p=PRODUTOS[id];
     linhas.push("• "+carrinho[id]+"x "+p.nome+" — "+(p.preco===null?"preço a consultar":moeda(p.preco*carrinho[id])));
   });
-  linhas.push("", "Total: "+moeda(t.total)+(t.consultar?" + itens a consultar":""), "", "Pode me confirmar disponibilidade, estampas e entrega?");
+  linhas.push("", "Subtotal: "+moeda(t.total)+(t.consultar?" + itens a consultar":""));
+  if(freteAtual){
+    linhas.push("CEP: "+freteAtual.cep+" ("+freteAtual.regiao+")");
+    linhas.push("Frete estimado: "+moeda(freteAtual.valor)+" · prazo estimado: "+freteAtual.prazo);
+    linhas.push("Total com frete estimado: "+moeda(t.total+freteAtual.valor)+(t.consultar?" + itens a consultar":""));
+  } else {
+    linhas.push("Frete: ainda não calculei — pode me passar o valor para o meu CEP?");
+  }
+  linhas.push("", "Pode me confirmar disponibilidade, estampas e o frete final?");
   window.open(linkWhats(linhas.join("\n")), "_blank");
 };
 renderCatalogo();

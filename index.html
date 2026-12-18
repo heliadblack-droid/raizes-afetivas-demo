@@ -107,6 +107,24 @@ footer{text-align:center;color:var(--muted);padding:28px 18px 10px;line-height:1
 .marca-dagua{position:fixed;inset:-40%;z-index:0;pointer-events:none;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:9vh 6vw;transform:rotate(-24deg);overflow:hidden;user-select:none}
 .marca-dagua span{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(56px,13vw,120px);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:#7a2e35;opacity:.07}
 header,main,footer{position:relative;z-index:1}
+
+/* recursos premium */
+.premium{background:var(--papel);border:1px solid var(--linha);border-radius:28px;padding:24px;box-shadow:0 12px 30px #7a4a2a14;margin-top:18px}
+.premium h2{font-size:clamp(27px,5vw,38px);margin:4px 0 8px}.premium .intro{color:var(--muted);line-height:1.55;margin:0 0 18px}
+.selo-premium{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--terra2)}
+.mesa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.mesa-item{background:var(--creme);border:1px solid var(--linha);border-radius:20px;padding:12px}
+.mesa-item img{width:100%;height:150px;object-fit:cover;border-radius:14px;display:block;background:var(--bege)}
+.mesa-item label,.campo label{display:block;font-weight:800;margin:10px 0 6px}.mesa-item select,.campo input,.campo select,.campo textarea{width:100%;font:inherit;padding:12px 13px;border:1.5px solid var(--bege);border-radius:14px;background:#fff;color:var(--texto)}
+.mesa-item .mini-preco{color:var(--terra2);font-weight:800;margin-top:7px}.kit-resumo{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--salvia2);border:1.5px solid #cbd5bd;border-radius:18px;padding:16px;margin-top:16px}
+.kit-resumo b{font-size:24px;color:var(--terra2)}.kit-resumo small{display:block;color:var(--muted);font-weight:700}
+.btn-terra{background:var(--terra);color:#fff;justify-content:center}.btn-salvia{background:var(--salvia2);color:#52614a;border:1.5px solid #cbd5bd;justify-content:center}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}.chip{border:1.5px solid var(--bege);background:#fffaf1;color:var(--terra2);border-radius:999px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer}.chip.ativo{background:var(--terra);border-color:var(--terra);color:#fff}
+.ocasiao-desc{color:var(--muted);line-height:1.5;margin:-4px 0 16px}.mini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:13px}
+.mini-card{background:var(--creme);border:1px solid var(--linha);border-radius:20px;overflow:hidden}.mini-card img{width:100%;height:145px;object-fit:cover;display:block}.mini-card div{padding:13px}.mini-card h4{margin:0 0 6px}.mini-card .preco{font-size:19px}.mini-card button{width:100%;margin-top:9px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.campo textarea{min-height:96px;resize:vertical}.campo.largo{grid-column:1/-1}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cartao-selos{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.selo{width:52px;height:52px;border-radius:50%;border:2px dashed var(--terra);display:grid;place-items:center;font-size:24px;background:#fff;color:transparent}.selo.cheio{background:var(--terra);color:#fff;border-style:solid}
+.nota{color:var(--muted);line-height:1.5}.oculto{display:none!important}.acoes-premium{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:760px){.mesa-grid,.duo{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.premium{padding:19px}.mesa-item img{height:190px}}
 @media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:11px}.art{height:105px;font-size:40px}.foto{height:175px}.pattern{height:140px}.card-body{padding:13px}.card-body h4{font-size:16px}.desc{font-size:14px}.preco{font-size:19px}.acoes{grid-template-columns:1fr}.pedir,.add{padding:11px 8px}.marca-dagua span{font-size:clamp(48px,16vw,72px)}}
 </style>
 </head>
@@ -141,6 +159,76 @@ header,main,footer{position:relative;z-index:1}
   <section>
     <div class="sec-head"><div><h2>Catálogo</h2><p>Toque em <b>+ Carrinho</b> para montar seu pedido ou peça direto pelo WhatsApp.</p></div></div>
     <div id="catalogo"></div>
+  </section>
+
+
+  <section id="monte-sua-mesa">
+    <div class="premium">
+      <span class="selo-premium">✨ Monte sua mesa</span>
+      <h2>Monte seu conjunto</h2>
+      <p class="intro">Escolha a base, o guardanapo e o porta-guardanapo. O app soma o kit por lugar e adiciona tudo ao pedido de uma vez. Peças e preços são do catálogo atual; o guardanapo aparece como exemplo até as fotos setorizadas chegarem.</p>
+      <div class="mesa-grid">
+        <div class="mesa-item"><img id="mesaFotoBase" alt="Base escolhida"><label for="mesaBase">1. Lugar americano / suplá</label><select id="mesaBase"></select><div class="mini-preco" id="mesaPrecoBase"></div></div>
+        <div class="mesa-item"><img id="mesaFotoGuardanapo" alt="Guardanapo escolhido"><label for="mesaGuardanapo">2. Guardanapo <small>(exemplo)</small></label><select id="mesaGuardanapo"></select><div class="mini-preco" id="mesaPrecoGuardanapo"></div></div>
+        <div class="mesa-item"><img id="mesaFotoPorta" alt="Porta-guardanapo escolhido"><label for="mesaPorta">3. Porta-guardanapo</label><select id="mesaPorta"></select><div class="mini-preco" id="mesaPrecoPorta"></div></div>
+      </div>
+      <div class="kit-resumo">
+        <div><small>Kit completo por lugar</small><b id="kitTotal">R$ 0,00</b><small id="kitDetalhe"></small></div>
+        <label style="font-weight:800">Lugares
+          <select id="kitLugares" style="font:inherit;padding:11px;border-radius:12px;border:1.5px solid var(--bege);background:#fff;margin-left:6px"><option>2</option><option selected>4</option><option>6</option><option>8</option></select>
+        </label>
+        <button class="btn btn-terra" id="adicionarKit" type="button">Adicionar kit ao pedido</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="ocasioes">
+    <div class="premium">
+      <span class="selo-premium">🌿 Por ocasião</span>
+      <h2>Mesas para cada momento</h2>
+      <p class="intro">Escolha a ocasião e veja peças do catálogo que combinam com ela. Cada coleção tem link direto para compartilhar nos stories.</p>
+      <div class="chips" id="ocasiaoChips"></div>
+      <p class="ocasiao-desc" id="ocasiaoDesc"></p>
+      <div class="mini-grid" id="ocasiaoProdutos"></div>
+    </div>
+  </section>
+
+  <section id="encomenda">
+    <div class="premium">
+      <span class="selo-premium">🧵 Sob medida</span>
+      <h2>Encomenda sob medida</h2>
+      <p class="intro">Conte o que você imagina. Ao tocar no botão, a mensagem chega organizada no WhatsApp da Rosy — ela confirma tecido, prazo e valor com você.</p>
+      <div class="form-grid">
+        <div class="campo"><label for="encPeca">Peça desejada</label><select id="encPeca"><option>Lugar americano / suplá</option><option>Guardanapo</option><option>Porta-guardanapo</option><option>Caminho de mesa</option><option>Toalha de mesa</option><option>Kit completo</option><option>Outra peça</option></select></div>
+        <div class="campo"><label for="encQuantidade">Quantidade</label><input id="encQuantidade" type="number" min="1" value="4" inputmode="numeric"></div>
+        <div class="campo"><label for="encCor">Cor / estampa</label><input id="encCor" placeholder="Ex.: linho bege com listras verdes"></div>
+        <div class="campo"><label for="encTecido">Tecido</label><input id="encTecido" placeholder="Ex.: tricoline 100% algodão"></div>
+        <div class="campo largo"><label for="encDescricao">Descrição e referência</label><textarea id="encDescricao" placeholder="Conte medidas, ocasião, detalhes do acabamento ou descreva uma foto de referência que você pode enviar no WhatsApp."></textarea></div>
+      </div>
+      <div class="acoes-premium"><button class="btn btn-wa" id="enviarEncomenda" type="button">💬 Enviar encomenda pelo WhatsApp</button></div>
+    </div>
+  </section>
+
+  <section id="fidelidade">
+    <div class="duo">
+      <div class="premium" style="margin-top:0">
+        <span class="selo-premium">↩️ Recompra</span>
+        <h2>Pedir de novo</h2>
+        <p class="intro" id="recompraTexto">Quando você enviar um pedido pelo app, ele fica salvo neste aparelho para remontar o carrinho em um toque.</p>
+        <button class="btn btn-terra oculto" id="pedirDeNovo" type="button">Pedir de novo</button>
+      </div>
+      <div class="premium" style="margin-top:0">
+        <span class="selo-premium">💛 Clube Raízes</span>
+        <h2>Cartão de selos</h2>
+        <p class="intro">A cada 5 compras, você ganha 1 porta-guardanapo de presente. Os selos ficam salvos neste aparelho e a Rosy confirma cada compra e o presente no WhatsApp.</p>
+        <div class="cartao-selos" id="cartaoSelos" aria-label="Selos do Clube Raízes"></div>
+        <p class="nota" id="clubeTexto"></p>
+        <div class="acoes-premium">
+          <button class="btn btn-salvia" id="adicionarSelo" type="button">Registrar compra confirmada</button>
+          <button class="btn btn-wa oculto" id="resgatarPresente" type="button">Resgatar presente no WhatsApp</button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <div class="install">
@@ -328,10 +416,155 @@ document.getElementById("enviarPedido").onclick=function(){
     linhas.push("Frete: ainda não calculei — pode me passar o valor para o meu CEP?");
   }
   linhas.push("", "Pode me confirmar disponibilidade, estampas e o frete final?");
+  salvarUltimoPedido();
   window.open(linkWhats(linhas.join("\n")), "_blank");
 };
+
+/* ===== Recursos premium ===== */
+function mostrarToast(texto){
+  var t=document.getElementById("toast"); t.textContent=texto; t.classList.add("show");
+  setTimeout(function(){t.classList.remove("show");},2200);
+}
+function preencherSelect(id, ids){
+  var el=document.getElementById(id);
+  el.innerHTML=ids.map(function(pid){var p=PRODUTOS[pid];return '<option value="'+pid+'">'+p.nome+'</option>';}).join("");
+}
+function kitEscolhido(){
+  return [Number(document.getElementById("mesaBase").value),Number(document.getElementById("mesaGuardanapo").value),Number(document.getElementById("mesaPorta").value)];
+}
+function atualizarKit(){
+  var ids=kitEscolhido(), lugares=Number(document.getElementById("kitLugares").value), total=0;
+  var fotos=["mesaFotoBase","mesaFotoGuardanapo","mesaFotoPorta"];
+  var precos=["mesaPrecoBase","mesaPrecoGuardanapo","mesaPrecoPorta"];
+  ids.forEach(function(pid,i){
+    var p=PRODUTOS[pid]; total+=p.preco||0;
+    document.getElementById(fotos[i]).src=p.foto||"";
+    document.getElementById(fotos[i]).alt=p.nome;
+    document.getElementById(precos[i]).textContent=p.preco===null?"Preço a consultar":moeda(p.preco)+" por lugar";
+  });
+  document.getElementById("kitTotal").textContent=moeda(total);
+  document.getElementById("kitDetalhe").textContent="Para "+lugares+" lugares: "+moeda(total*lugares)+" (frete calculado no pedido)";
+}
+function iniciarMonteSuaMesa(){
+  preencherSelect("mesaBase",[3,5,12]);
+  preencherSelect("mesaGuardanapo",[13]);
+  preencherSelect("mesaPorta",[10]);
+  ["mesaBase","mesaGuardanapo","mesaPorta","kitLugares"].forEach(function(id){document.getElementById(id).addEventListener("change",atualizarKit);});
+  document.getElementById("adicionarKit").onclick=function(){
+    var lugares=Number(document.getElementById("kitLugares").value);
+    kitEscolhido().forEach(function(pid){carrinho[pid]=(carrinho[pid]||0)+lugares;});
+    atualizarCarrinho(); mostrarToast("Kit para "+lugares+" lugares adicionado ✓");
+    document.getElementById("modal").classList.add("open");
+  };
+  atualizarKit();
+}
+var OCASIOES={
+  domingo:{nome:"Mesa de domingo",emoji:"☀️",desc:"Peças neutras e acolhedoras para o almoço em família, sem pressa.",ids:[0,3,10,13]},
+  natal:{nome:"Natal",emoji:"🎄",desc:"Um caminho bonito, detalhes artesanais e a mesa pronta para celebrar.",ids:[1,2,8,10]},
+  pascoa:{nome:"Páscoa",emoji:"🐣",desc:"Leveza, algodão e detalhes delicados para reunir quem você ama.",ids:[5,6,7,12]},
+  maes:{nome:"Dia das Mães",emoji:"💐",desc:"Um presente feito à mão, com carinho em cada ponto da mesa dela.",ids:[4,9,11,13]}
+};
+function mostrarOcasiao(chave, rolar){
+  if(!OCASIOES[chave]) chave="domingo";
+  var o=OCASIOES[chave];
+  document.querySelectorAll("#ocasiaoChips .chip").forEach(function(c){c.classList.toggle("ativo",c.dataset.ocasiao===chave);});
+  document.getElementById("ocasiaoDesc").textContent=o.emoji+" "+o.desc;
+  document.getElementById("ocasiaoProdutos").innerHTML=o.ids.map(function(pid){
+    var p=PRODUTOS[pid];
+    return '<article class="mini-card"><img src="'+p.foto+'" alt="'+p.nome+'" loading="lazy"><div><h4>'+p.nome+'</h4><div class="preco">'+(p.preco===null?"Preço a consultar":moeda(p.preco))+'</div><button class="btn add" onclick="adicionar('+pid+')">+ Carrinho</button></div></article>';
+  }).join("");
+  if(rolar) document.getElementById("ocasioes").scrollIntoView({behavior:"smooth"});
+}
+function iniciarOcasioes(){
+  document.getElementById("ocasiaoChips").innerHTML=Object.keys(OCASIOES).map(function(chave){
+    var o=OCASIOES[chave]; return '<button class="chip" type="button" data-ocasiao="'+chave+'">'+o.emoji+' '+o.nome+'</button>';
+  }).join("");
+  document.querySelectorAll("#ocasiaoChips .chip").forEach(function(c){
+    c.onclick=function(){ history.replaceState(null,"","#"+c.dataset.ocasiao); mostrarOcasiao(c.dataset.ocasiao,false); };
+  });
+  var inicial=(location.hash||"").replace("#","");
+  mostrarOcasiao(OCASIOES[inicial]?inicial:"domingo", !!OCASIOES[inicial]);
+  window.addEventListener("hashchange",function(){
+    var chave=(location.hash||"").replace("#","");
+    if(OCASIOES[chave]) mostrarOcasiao(chave,true);
+  });
+}
+function iniciarEncomenda(){
+  document.getElementById("enviarEncomenda").onclick=function(){
+    var peca=document.getElementById("encPeca").value;
+    var qtd=document.getElementById("encQuantidade").value||"1";
+    var cor=document.getElementById("encCor").value.trim();
+    var tecido=document.getElementById("encTecido").value.trim();
+    var desc=document.getElementById("encDescricao").value.trim();
+    var linhas=["Olá, Rosy! Vim pelo mini app da Raízes Afetivas e quero uma encomenda sob medida:","",
+      "• Peça: "+peca,"• Quantidade: "+qtd,
+      "• Cor/estampa: "+(cor||"a combinar"),"• Tecido: "+(tecido||"a combinar")];
+    if(desc) linhas.push("• Descrição/referência: "+desc);
+    linhas.push("","Pode me passar valor, prazo e as opções de tecido?");
+    window.open(linkWhats(linhas.join("\n")),"_blank");
+  };
+}
+function salvarUltimoPedido(){
+  try{ localStorage.setItem("raizesUltimoPedido",JSON.stringify(carrinho)); }catch(e){}
+  atualizarRecompra();
+}
+function atualizarRecompra(){
+  var salvo=null;
+  try{ salvo=JSON.parse(localStorage.getItem("raizesUltimoPedido")||"null"); }catch(e){}
+  var btn=document.getElementById("pedirDeNovo"), texto=document.getElementById("recompraTexto");
+  if(!salvo || !Object.keys(salvo).length){ btn.classList.add("oculto"); return; }
+  var nomes=Object.keys(salvo).filter(function(id){return PRODUTOS[id];}).map(function(id){return salvo[id]+"x "+PRODUTOS[id].nome;});
+  if(!nomes.length){ btn.classList.add("oculto"); return; }
+  texto.textContent="Seu último pedido neste aparelho: "+nomes.join(", ")+". Toque para remontar o carrinho igualzinho.";
+  btn.classList.remove("oculto");
+}
+function iniciarRecompra(){
+  document.getElementById("pedirDeNovo").onclick=function(){
+    var salvo=null;
+    try{ salvo=JSON.parse(localStorage.getItem("raizesUltimoPedido")||"null"); }catch(e){}
+    if(!salvo) return;
+    carrinho={};
+    Object.keys(salvo).forEach(function(id){ if(PRODUTOS[id] && salvo[id]>0) carrinho[id]=salvo[id]; });
+    atualizarCarrinho(); mostrarToast("Último pedido remontado ✓");
+    document.getElementById("modal").classList.add("open");
+  };
+  atualizarRecompra();
+}
+function selosClube(){
+  var n=0; try{ n=parseInt(localStorage.getItem("raizesClubeSelos")||"0",10)||0; }catch(e){}
+  return Math.max(0,n);
+}
+function atualizarClube(){
+  var n=selosClube(), noCartao=Math.min(n,5), html="";
+  for(var i=0;i<5;i++) html+='<span class="selo'+(i<noCartao?" cheio":"")+'">♥</span>';
+  document.getElementById("cartaoSelos").innerHTML=html;
+  document.getElementById("clubeTexto").textContent=n>=5
+    ? "Você completou o cartão! Resgate 1 porta-guardanapo de presente — a Rosy confirma no WhatsApp."
+    : "Você tem "+n+" de 5 selos. Faltam "+(5-n)+" compra(s) para o presente.";
+  document.getElementById("resgatarPresente").classList.toggle("oculto",n<5);
+}
+function iniciarClube(){
+  document.getElementById("adicionarSelo").onclick=function(){
+    var n=selosClube()+1;
+    try{ localStorage.setItem("raizesClubeSelos",String(n)); }catch(e){}
+    atualizarClube(); mostrarToast(n>=5?"Cartão completo! Presente liberado 💛":"Selo adicionado ao Clube Raízes ♥");
+  };
+  document.getElementById("resgatarPresente").onclick=function(){
+    var msg="Olá, Rosy! Completei meu cartão do Clube Raízes no mini app (5 compras) e quero resgatar meu porta-guardanapo de presente. Pode confirmar comigo?";
+    window.open(linkWhats(msg),"_blank");
+    var restante=Math.max(0,selosClube()-5);
+    try{ localStorage.setItem("raizesClubeSelos",String(restante)); }catch(e){}
+    atualizarClube();
+  };
+  atualizarClube();
+}
 renderCatalogo();
 atualizarCarrinho();
+iniciarMonteSuaMesa();
+iniciarOcasioes();
+iniciarEncomenda();
+iniciarRecompra();
+iniciarClube();
 </script>
 </body>
 </html>
